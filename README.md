@@ -26,7 +26,7 @@ Desde la terminal en tu Mac, sigue estos pasos:
 
 1.  Clona el repositorio:
     ```bash
-    git clone <URL_DE_TU_REPOSITORIO>
+    git clone https://github.com/Mauricio2410/mircroservicios.git
     cd mircroservicios
     ```
 

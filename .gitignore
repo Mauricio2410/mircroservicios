@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+.env
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+.vscode/
+.idea/

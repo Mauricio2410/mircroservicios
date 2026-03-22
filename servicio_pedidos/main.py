@@ -38,15 +38,12 @@ async def generar_pedido(c_id: int, producto: str, precio: float, db: Session = 
     nuevo = Pedido(cliente_id=c_id, item=producto, precio_unidad=precio)
     db.add(nuevo); db.commit(); db.refresh(nuevo)
 
-    # Notificar a RabbitMQ
     conn = pika.BlockingConnection(pika.URLParameters(os.getenv("RABBITMQ_URL")))
     ch = conn.channel()
     ch.queue_declare(queue='unach_orders', durable=True)
     ch.basic_publish(exchange='', routing_key='unach_orders', body=json.dumps({"c_id": c_id}))
     conn.close()
     return nuevo
-
-# --- NUEVAS FUNCIONES: EDITAR Y ELIMINAR ---
 
 @app.put("/pedidos/{id}")
 def actualizar_pedido(id: int, producto: str = None, precio: float = None, db: Session = Depends(get_db)):

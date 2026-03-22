@@ -5,7 +5,6 @@ from sqlalchemy.orm import sessionmaker, Session, declarative_base
 
 app = FastAPI(title="Servicio Clientes UNACH")
 
-# Configuración de base de datos
 engine = create_engine(os.getenv("DATABASE_URL"))
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
@@ -44,8 +43,6 @@ def consultar(id: int, db: Session = Depends(get_db)):
     user = db.query(Cliente).filter(Cliente.id == id).first()
     if not user: raise HTTPException(status_code=404, detail="No encontrado")
     return user
-
-# --- NUEVAS FUNCIONES: EDITAR Y ELIMINAR ---
 
 @app.put("/clientes/{id}")
 def actualizar_cliente(id: int, nombre: str = None, email: str = None, db: Session = Depends(get_db)):
