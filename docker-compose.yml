@@ -1,0 +1,34 @@
+version: '3.8'
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports: ["15672:15672"]
+
+  db_clientes_mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: unach_db
+      MYSQL_ROOT_PASSWORD: root
+    ports: ["3316:3306"]
+
+  db_pedidos_pg:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: orders_db
+      POSTGRES_PASSWORD: root
+    ports: ["5446:5432"]
+
+  api_clientes:
+    build: ./servicios_clientes
+    environment:
+      DATABASE_URL: mysql+pymysql://root:root@db_clientes_mysql:3306/unach_db
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+    ports: ["8001:8000"] # <--- Puerto 8001 para Clientes
+
+  api_pedidos:
+    build: ./servicio_pedidos
+    environment:
+      DATABASE_URL: postgresql://postgres:root@db_pedidos_pg:5432/orders_db
+      URL_CLIENTES: http://api_clientes:8000
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+    ports: ["8002:8000"] # <--- Puerto 8002 para Pedidos
